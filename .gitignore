@@ -1,12 +1,12 @@
 # Python
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
+*.pyc
 .venv/
+venv/
+.env
+
+data/*
+!data/README.md
 
 # Jupyter
 .ipynb_checkpoints
