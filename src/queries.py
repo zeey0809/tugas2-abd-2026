@@ -127,7 +127,10 @@ def get_koneksi() -> duckdb.DuckDBPyConnection:
             f"Dataset tidak ditemukan di {DATA_PATH}. Unduh dulu sesuai petunjuk di data/README.md."
         )
     con = duckdb.connect(database=":memory:")
-    con.execute(f"CREATE OR REPLACE VIEW cuaca AS SELECT * FROM {_sumber_data()}")
+    con.execute(
+        f"CREATE OR REPLACE VIEW cuaca AS SELECT * FROM {_sumber_data()} "
+        f"WHERE tahun BETWEEN {TANGGAL_MIN.year} AND {TANGGAL_MAX.year}"
+    )
     return con
 
 
